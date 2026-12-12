@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudyFlow — Không gian học tập thông minh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js"></script>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#"><span class="brand-mark">✦</span><span>study<span class="brand-accent">flow</span></span></a>
+  <div class="side-label">KHÔNG GIAN HỌC</div>
+  <button class="nav-item active" data-page="dashboard"><span>⌂</span> Tổng quan</button>
+  <button class="nav-item" data-page="library"><span>▤</span> Tài liệu của tôi <b id="fileCount" class="nav-count">0</b></button>
+  <button class="nav-item" data-page="practice"><span>◎</span> Luyện tập</button>
+  <div class="side-bottom">
+    <div class="focus-card"><div class="focus-icon">✧</div><b>Học tập tập trung</b><p>Biến tài liệu thành kiến thức của bạn.</p></div>
+    <div class="profile"><div class="avatar">S</div><div><b>Góc học tập</b><small>Học mỗi ngày một chút</small></div><span class="dots">•••</span></div>
+  </div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="menu-btn" id="menuBtn">☰</button><div class="breadcrumb">Không gian học tập <span>/</span> <b id="pageName">Tổng quan</b></div><div class="top-actions"><span class="status-dot"></span><small id="aiStatus">Đang kiểm tra AI...</small><select id="aiProviderSelect" class="ai-provider-select" aria-label="AI provider"><option value="">Chọn AI</option></select><select id="languageSelect" class="language-select" aria-label="Language"><option value="vi">VI · Tiếng Việt</option><option value="en">EN · English</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文（台灣）</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="de">DE · Deutsch</option></select><button class="icon-btn" id="themeBtn" title="Đổi giao diện">☼</button></div></header>
+<section class="page active" id="dashboardPage">
+  <div class="hero"><div class="hero-copy"><div class="eyebrow"><span>✦</span> YOUR PERSONAL STUDY SPACE</div><h1>Học thông minh hơn.<br><em>Tiến xa hơn.</em></h1><p>Tải tài liệu của bạn lên, để StudyFlow biến kiến thức thành những bài luyện tập cá nhân hóa.</p><button class="primary-btn" id="heroUpload">＋ Tạo bài luyện tập <span>→</span></button></div><div class="hero-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="float-card card-note"><span>✎</span><div><b>Ghi nhớ kiến thức</b><small>Học theo cách của bạn</small></div></div><div class="book-illustration"><div class="book-page"><span>STUDY</span><i>✦</i><b>01</b></div><div class="book-shadow"></div></div><div class="float-card card-score"><div class="score-ring">✦</div><div><b>Keep going!</b><small>Mỗi ngày tiến bộ hơn</small></div></div></div></div>
+  <div class="stats-strip"><div><strong id="statDocs">0</strong><span>Tài liệu</span></div><div><strong id="statQuestions">0</strong><span>Câu hỏi đã tạo</span></div><div><strong id="statSessions">0</strong><span>Lượt luyện tập</span></div></div>
+  <div class="section-heading"><div><span class="eyebrow">BẮT ĐẦU NGAY</span><h2>Không gian của bạn</h2></div><span class="muted">Mọi thứ bạn cần để học tốt hơn</span></div>
+  <div class="quick-grid">
+    <button class="quick-card upload-card" id="quickUpload"><div class="quick-icon purple">↥</div><b>Tải tài liệu lên</b><p>PDF, Word, PowerPoint, hình ảnh...</p><span class="quick-arrow">↗</span></button>
+    <button class="quick-card" id="quickPractice"><div class="quick-icon blue">◎</div><b>Luyện tập ngay</b><p>Ôn tập từ những câu hỏi đã tạo.</p><span class="quick-arrow">↗</span></button>
+    <button class="quick-card" id="quickMusic"><div class="quick-icon peach">♫</div><b>Góc âm nhạc</b><p>Thêm video YouTube để nghe khi học.</p><span class="quick-arrow">↗</span></button>
+  </div>
+  <div class="section-heading recent-heading"><div><span class="eyebrow">THƯ VIỆN</span><h2>Tài liệu gần đây</h2></div><button class="text-btn" data-goto="library">Xem tất cả →</button></div>
+  <div class="empty-state" id="recentEmpty"><div class="empty-graphic">▤</div><b>Chưa có tài liệu nào</b><p>Tải tài liệu đầu tiên để bắt đầu hành trình học tập.</p><button class="outline-btn" id="emptyUpload">＋ Tải tài liệu</button></div>
+  <div class="recent-list" id="recentList"></div>
+</section>
+<section class="page" id="libraryPage">
+ <div class="page-intro"><span class="eyebrow">THƯ VIỆN CÁ NHÂN</span><h1>Tài liệu <em>của tôi.</em></h1><p>Lưu trữ tài liệu, đáp án và bộ câu hỏi để luyện tập bất cứ lúc nào.</p></div>
+ <div class="upload-panel"><div class="upload-symbol">↥</div><h3>Thêm tài liệu học tập</h3><p>Kéo thả tệp vào đây hoặc chọn từ thiết bị của bạn.</p><div class="file-types"><span>PDF</span><span>DOCX</span><span>PPTX</span><span>TXT</span><span>JPG / PNG</span></div><button class="primary-btn" id="chooseFiles">Chọn tài liệu <span>→</span></button><small>Tối đa 20MB mỗi tệp. Tài liệu được xử lý ngay trên trình duyệt.</small><div class="answer-key-row"><label for="answerKeyFile">＋ Thêm file đáp án (không bắt buộc)</label><input type="file" id="answerKeyFile" accept=".pdf,.docx,.pptx,.txt,.md,.jpg,.jpeg,.png,.webp"><span id="answerKeyName">Chưa chọn file đáp án</span></div><input type="file" id="sourceFiles" multiple accept=".pdf,.docx,.pptx,.txt,.md,.jpg,.jpeg,.png,.webp" hidden></div>
+ <div class="section-heading"><div><span class="eyebrow">ĐÃ LƯU</span><h2>Tài liệu của bạn</h2></div><span class="muted" id="libraryCount">0 tài liệu</span></div><div class="library-grid" id="libraryGrid"></div>
+</section>
+<section class="page" id="practicePage">
+ <div class="page-intro"><span class="eyebrow">ÔN TẬP & CỦNG CỐ</span><h1>Chế độ <em>luyện tập.</em></h1><p>Chọn bộ câu hỏi, tùy chỉnh thời gian và bắt đầu thử thách bản thân.</p></div>
+ <div class="practice-layout"><div class="practice-main"><div class="panel"><h3>Thiết lập lượt luyện tập</h3><label class="field-label">Chọn tài liệu / bộ câu hỏi</label><select id="practiceSet" class="field"><option value="">Chưa có bộ câu hỏi</option></select><div class="two-fields"><div><label class="field-label">Số câu hỏi</label><select class="field" id="questionLimit"><option>Toàn bộ câu hỏi</option><option>5</option><option selected>10</option><option>20</option></select></div><div><label class="field-label">Thời gian mỗi câu</label><select class="field" id="timeLimit"><option value="0">Không giới hạn</option><option value="30">30 giây</option><option value="60" selected>1 phút</option><option value="90">1 phút 30 giây</option><option value="120">2 phút</option><option value="180">3 phút</option></select></div></div><label class="toggle-line"><span><b>Đảo thứ tự câu hỏi</b><small>Thứ tự câu hỏi thay đổi mỗi lượt</small></span><input type="checkbox" id="shuffleQuestions" checked><i></i></label><label class="toggle-line"><span><b>Đảo thứ tự đáp án</b><small>Xáo trộn các lựa chọn trắc nghiệm</small></span><input type="checkbox" id="shuffleAnswers" checked><i></i></label><button class="primary-btn wide" id="startPractice">Bắt đầu luyện tập <span>→</span></button></div></div><aside class="practice-aside"><div class="tip-card"><div class="tip-star">✦</div><h3>Mẹo học hiệu quả</h3><p>Chia nhỏ thời gian học, tự kiểm tra kiến thức và xem lại những câu trả lời chưa chính xác.</p><div class="tip-line"></div><small>STUDY SMARTER, NOT HARDER</small></div></aside></div>
+</section>
+<section class="page" id="quizPage">
+ <div class="quiz-top"><button class="text-btn" id="quitQuiz">← Thoát bài luyện tập</button><div class="quiz-meta"><span id="quizProgress">Câu 1 / 10</span><span class="timer-pill" id="timer">◷ 01:00</span></div></div>
+ <div class="progress-track"><div id="progressBar"></div></div><div class="quiz-wrap"><div class="question-kicker" id="questionKicker">CÂU HỎI 01 · TRẮC NGHIỆM</div><h2 id="questionText">Nội dung câu hỏi</h2><div id="answerArea"></div><div class="quiz-controls"><button class="outline-btn" id="prevQuestion">← Quay lại</button><button class="primary-btn" id="nextQuestion">Câu tiếp theo →</button></div></div>
+</section>
+<section class="page" id="resultPage">
+ <div class="result-head"><div class="result-medal">✦</div><span class="eyebrow">HOÀN THÀNH LƯỢT LUYỆN TẬP</span><h1>Bạn đã làm <em>rất tốt!</em></h1><p id="resultSummary">Cùng xem lại kết quả của bạn nhé.</p></div><div class="result-score"><div class="score-number" id="scoreNumber">—<small>/ 10</small></div><div><b>Điểm số</b><p id="scoreCaption">Đang chờ chấm điểm</p></div></div><div id="gradingDetails" class="grading-list"></div><div class="result-actions"><button class="primary-btn" id="retryQuiz">Luyện tập lại ↻</button><button class="outline-btn" id="backDashboard">Về trang chủ</button></div></section>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="musicModal"><div class="modal"><button class="modal-close" data-close="musicModal">×</button><div class="modal-icon">♫</div><h2>Góc âm nhạc</h2><p>Dán đường dẫn video hoặc playlist YouTube để phát nhạc khi học.</p><input class="field" id="youtubeUrl" placeholder="https://www.youtube.com/watch?v=..."><div class="music-frame" id="musicFrame"><div>♫<small>Video sẽ hiển thị tại đây</small></div></div><div class="modal-actions"><button class="outline-btn" data-close="musicModal">Đóng</button><button class="primary-btn" id="playMusic">Phát nhạc ▶</button></div><small class="modal-note">Một số video có thể không cho phép nhúng. YouTube có thể yêu cầu bạn tương tác để bắt đầu phát.</small></div></div>
+<script src="app.js"></script>
+</body></html>
